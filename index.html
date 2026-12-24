@@ -19,7 +19,6 @@
     <p class="role">Estudiant d'Enginyeria en Sistemes Audiovisuals</p>
     <p class="lead">Faig eines per veure i entendre el so.</p>
     <nav aria-label="Seccions">
-      <!-- <a href="#escolta">escolta</a> -->
       <a href="#sobre-mi">sobre-mi</a>
       <a href="#projectes">projectes</a>
       <a href="#homelab">homelab</a>
@@ -37,20 +36,6 @@
   <button type="button" class="chladni" id="chladni" aria-pressed="false" aria-label="Atura l'animació">
     <canvas></canvas>
   </button>
-
-  <!-- Analitzador ocult: treu "hidden" i descomenta l'enllaç del menú per tornar-lo a mostrar -->
-  <section id="escolta" hidden>
-    <h2 class="prompt"><b>~$</b> play exemples/*.wav</h2>
-    <p>Quatre sons i els seus espectres. Prem-ne un per escoltar-lo i veure com canvia en directe.</p>
-    <canvas id="plot" role="img" aria-label="Espectres de quatre sons: campana, tambor, corda i escombratge, de 20 Hz a 20 kHz"></canvas>
-    <div class="sounds" id="sounds">
-      <button type="button" data-sound="bell" aria-pressed="false">Campana</button>
-      <button type="button" data-sound="drum" aria-pressed="false">Tambor</button>
-      <button type="button" data-sound="string" aria-pressed="false">Corda</button>
-      <button type="button" data-sound="sweep" aria-pressed="false">Escombratge</button>
-    </div>
-    <p class="note" id="status" aria-live="polite">Línia: espectre de tot el so, calculat amb el codi d'Audio-Analyzer. Àrea: el que sona ara mateix.</p>
-  </section>
 
   <section id="sobre-mi">
     <h2 class="prompt"><b>~$</b> cat sobre-mi.txt</h2>
@@ -93,7 +78,7 @@
       <p>Escolta el micròfon en temps real, fa una FFT i dibuixa el volum com una barra de colors a la terminal.</p>
       <figure>
         <div class="term volume"><span>Volum:</span><span class="track" aria-hidden="true"><span id="bar"></span></span></div>
-        <figcaption class="note"><button type="button" class="try" data-sound="trombone" aria-pressed="false">Prova-ho</button> <span>Trombons tocats, gravats i mesclats per mi. A cada clic en sona un fragment diferent.</span></figcaption>
+        <figcaption class="note"><button type="button" class="try" aria-pressed="false">Prova-ho</button> <span>Trombons tocats, gravats i mesclats per mi. A cada clic en sona un fragment diferent.</span></figcaption>
       </figure>
       <ul class="tags"><li>Python</li><li>NumPy</li><li>SciPy</li><li>sounddevice</li></ul>
     </article>
@@ -119,7 +104,6 @@
   </section>
 </main>
 </div>
-<script src="spectra.js"></script>
 <script src="main.js"></script>
 <script src="chladni.js"></script>
 </body>

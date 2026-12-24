@@ -10,10 +10,6 @@
   --ink: #e8eef8;
   --text: #a9b8d0;
   --accent: #37d67a;
-  --bell: #5aa9ff;
-  --drum: #ff9650;
-  --string: #37d67a;
-  --sweep: #d59bff;
   --trombone: #ffd24d;
   --mono: Mono, ui-monospace, monospace;
   color-scheme: dark;
@@ -49,14 +45,6 @@ nav a[aria-current] { color: var(--ink); font-weight: 600; }
 .chladni canvas { display: block; width: 100%; aspect-ratio: 23 / 10; }
 
 section { padding-top: 4rem; }
-#plot { display: block; width: 100%; height: clamp(15rem, 34vw, 22rem); margin-top: 1.5rem; }
-.sounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .625rem; margin: 1rem 0; }
-.sounds button { --c: var(--bell); min-height: 2.875rem; padding: .5rem .75rem; border: 1px solid var(--line); border-bottom: 3px solid var(--c); border-radius: 4px; background: var(--panel); color: var(--ink); font: 400 .9375rem var(--mono); cursor: pointer; transition: background-color 160ms ease-out; }
-.sounds [data-sound=drum] { --c: var(--drum); }
-.sounds [data-sound=string] { --c: var(--string); }
-.sounds [data-sound=sweep] { --c: var(--sweep); }
-.sounds button:hover { background: var(--line); }
-.sounds button[aria-pressed=true] { background: var(--c); border-color: var(--c); color: var(--bg); font-weight: 600; }
 .note { font-size: .9375rem; line-height: 1.5; }
 
 article + article { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }

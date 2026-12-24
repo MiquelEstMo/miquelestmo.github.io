@@ -1,2 +1,1 @@
-example_*: generats per codi (Audio-Analyzer).
 trombons_*: tocats, gravats i mesclats per Miquel Estruch. Fragments de "Herr Jesu Christ, du höchstes Gut" i "Vom Himmel hoch".
