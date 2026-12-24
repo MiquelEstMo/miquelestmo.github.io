@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miquel Estruch · Àudio i processament de senyal</title>
+<meta name="description" content="Portfolio de Miquel Estruch, estudiant d'Enginyeria en Sistemes Audiovisuals a la UPF. Àudio, processament de senyal i eines en Python.">
+<meta name="theme-color" content="#0b1424">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1424'/%3E%3Cpath d='M7 13v6M13 7v18M19 11v10M25 14v4' stroke='%2337d67a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contingut">Ves al contingut</a>
+<div class="layout">
+<header class="side">
+  <div>
+    <p class="prompt"><b>miquel@upf</b>:~$ whoami<span class="cursor" aria-hidden="true"></span></p>
+    <h1>Miquel Estruch</h1>
+    <p class="role">Estudiant d'Enginyeria en Sistemes Audiovisuals</p>
+    <p class="lead">Faig eines per veure i entendre el so.</p>
+    <nav aria-label="Seccions">
+      <!-- <a href="#escolta">escolta</a> -->
+      <a href="#sobre-mi">sobre-mi</a>
+      <a href="#projectes">projectes</a>
+      <a href="#homelab">homelab</a>
+      <a href="#eines">eines</a>
+    </nav>
+  </div>
+  <p class="links">
+    <a href="https://github.com/MiquelEstMo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    <a href="https://www.linkedin.com/in/miquel-estruch-morais/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+    <a href="mailto:miquelem@proton.me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.6l-11 7-11-7V5a1 1 0 0 1 1-1Zm-1 4 11 7 11-7v11a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1Z"/></svg>miquelem@proton.me</a>
+  </p>
+</header>
+
+<main id="contingut">
+  <button type="button" class="chladni" id="chladni" aria-pressed="false" aria-label="Atura l'animació">
+    <canvas></canvas>
+  </button>
+
+  <!-- Analitzador ocult: treu "hidden" i descomenta l'enllaç del menú per tornar-lo a mostrar -->
+  <section id="escolta" hidden>
+    <h2 class="prompt"><b>~$</b> play exemples/*.wav</h2>
+    <p>Quatre sons i els seus espectres. Prem-ne un per escoltar-lo i veure com canvia en directe.</p>
+    <canvas id="plot" role="img" aria-label="Espectres de quatre sons: campana, tambor, corda i escombratge, de 20 Hz a 20 kHz"></canvas>
+    <div class="sounds" id="sounds">
+      <button type="button" data-sound="bell" aria-pressed="false">Campana</button>
+      <button type="button" data-sound="drum" aria-pressed="false">Tambor</button>
+      <button type="button" data-sound="string" aria-pressed="false">Corda</button>
+      <button type="button" data-sound="sweep" aria-pressed="false">Escombratge</button>
+    </div>
+    <p class="note" id="status" aria-live="polite">Línia: espectre de tot el so, calculat amb el codi d'Audio-Analyzer. Àrea: el que sona ara mateix.</p>
+  </section>
+
+  <section id="sobre-mi">
+    <h2 class="prompt"><b>~$</b> cat sobre-mi.txt</h2>
+    <p>Estudio 3r d'<strong>Enginyeria en Sistemes Audiovisuals</strong> a la <strong>UPF</strong>. M'agrada l'àudio en general, però sobretot analitzar-lo i programar eines per treballar-hi.</p>
+    <p><strong>Toco el trombó i el piano</strong>, i sovint quedo amb amics per tocar junts. M'agradaria dedicar-me a alguna cosa relacionada amb la música.</p>
+    <p>En el temps lliure també m'agrada experimentar amb el meu <strong>homelab</strong>: una Raspberry Pi plena de contenidors de Docker.</p>
+  </section>
+
+  <section id="projectes">
+    <h2 class="prompt"><b>~$</b> ls projectes/</h2>
+    <article>
+      <h3><a href="https://github.com/MiquelEstMo/Audio-Analyzer">Audio-Analyzer</a></h3>
+      <p>Una aplicació web per comparar enregistraments: mostra la forma d'ona, l'espectre i l'espectrograma. S'executa al teu ordinador i no puja els àudios enlloc.</p>
+      <a class="shot" href="https://github.com/MiquelEstMo/Audio-Analyzer" tabindex="-1" aria-hidden="true"><img src="assets/audio-analyzer.png" width="1440" height="860" loading="lazy" alt=""></a>
+      <h4>Com funciona</h4>
+      <ol>
+        <li>Carrega l'àudio, el passa a mono i el retalla.</li>
+        <li>Fa una FFT i calcula la potència mitjana en 400 bandes de freqüència.</li>
+        <li>Suavitza la corba amb un filtre de Savitzky-Golay.</li>
+        <li>Exporta el resultat en PDF, PNG o WAV.</li>
+      </ol>
+      <p class="note">He escrit jo les funcions d'anàlisi. La interfície s'ha fet amb Claude, seguint les meves instruccions.</p>
+      <ul class="tags"><li>Python</li><li>NumPy</li><li>SciPy</li><li>librosa</li><li>Streamlit</li></ul>
+    </article>
+    <article>
+      <h3><a href="https://github.com/MiquelEstMo/Project_AX_ids">Project AX</a></h3>
+      <p>Un sistema de detecció d'intrusions sobre una xarxa simulada amb quatre equips. Un escolta tot el trànsit i avisa quan un altre ataca amb ARP spoofing, ping flood o escaneig de ports. Projecte de xarxes fet en equip.</p>
+      <figure>
+        <div class="term">
+          <p><b>[WARNING] ARP SPOOFING</b> | IP: 10.0.0.10 | MAC antiga: 00:00:00:00:00:01 | MAC nova: 00:00:00:00:00:04</p>
+          <p><b>[WARNING] PING FLOOD</b> | Origen: 10.0.0.50 | Destinació: 10.0.0.10</p>
+          <p><b>[WARNING] PORT SCAN</b> | Origen: 10.0.0.50 | Ports tocats: 51</p>
+        </div>
+        <figcaption class="note">Sortida del detector amb paquets de prova dels tres atacs.</figcaption>
+      </figure>
+      <ul class="tags"><li>Python</li><li>Scapy</li><li>Mininet</li><li>Open vSwitch</li></ul>
+    </article>
+    <article>
+      <h3><a href="https://github.com/MiquelEstMo/Audio-Visualizer">Audio-Visualizer</a></h3>
+      <p>Escolta el micròfon en temps real, fa una FFT i dibuixa el volum com una barra de colors a la terminal.</p>
+      <figure>
+        <div class="term volume"><span>Volum:</span><span class="track" aria-hidden="true"><span id="bar"></span></span></div>
+        <figcaption class="note"><button type="button" class="try" data-sound="trombone" aria-pressed="false">Prova-ho amb els meus trombons</button> <span>Trombons tocats, gravats i mesclats per mi. A cada clic en sona un fragment diferent.</span></figcaption>
+      </figure>
+      <ul class="tags"><li>Python</li><li>NumPy</li><li>SciPy</li><li>sounddevice</li></ul>
+    </article>
+  </section>
+
+  <section id="homelab">
+    <h2 class="prompt"><b>~$</b> ssh homelab</h2>
+    <p>El meu homelab és una Raspberry Pi amb DietPi, on provo i mantinc els meus propis serveis.</p>
+    <dl>
+      <dt>Vídeo</dt><dd>Un Netflix casolà amb Jellyfin</dd>
+      <dt>Mètriques</dt><dd>Prometheus i Grafana, per vigilar la Raspberry i els contenidors</dd>
+      <dt>Xarxa</dt><dd>Traefik com a proxy i AdGuard per bloquejar anuncis</dd>
+      <dt>Casa</dt><dd>Home Assistant</dd>
+    </dl>
+  </section>
+
+  <section id="eines">
+    <h2 class="prompt"><b>~$</b> cat eines.txt</h2>
+    <dl>
+      <dt>Codi</dt><dd>Python, LaTeX, Git, Docker</dd>
+      <dt>Àudio</dt><dd>Reaper, Audacity</dd>
+    </dl>
+  </section>
+</main>
+</div>
+<script src="spectra.js"></script>
+<script src="main.js"></script>
+<script src="chladni.js"></script>
+</body>
+</html>
